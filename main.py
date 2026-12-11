@@ -17,11 +17,16 @@ ENTRY_LINE = (
 )
 
 
-def main() -> None:
-    line = ENTRY_LINE
-    assert 1 <= len(line) <= 199, f"entry length {len(line)} out of range"
-    assert line.strip(), "entry must not be only whitespace"
+def validate(line: str) -> str:
+    """Enforce the competition gate: one plain-text line, 1-199 chars."""
     assert "\n" not in line, "entry must be a single line"
+    assert line.strip(), "entry must not be only whitespace"
+    assert 1 <= len(line) <= 199, f"entry length {len(line)} out of range"
+    return line
+
+
+def main() -> None:
+    line = validate(ENTRY_LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line + "\n")
